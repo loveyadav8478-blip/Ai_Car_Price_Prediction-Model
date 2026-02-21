@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Car-ai-prediction
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/car_ai_db
+    username: love
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
+logging:
+  file:
+    name: logs/car-ai.log
+  level:
+    root: INFO
+    com.loveyadav: DEBUG
