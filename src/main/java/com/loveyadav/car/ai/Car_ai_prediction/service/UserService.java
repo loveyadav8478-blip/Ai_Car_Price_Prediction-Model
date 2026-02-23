@@ -13,17 +13,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository repo;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtil;
-
-    public UserService(UserRepository repo, PasswordEncoder passwordEncoder, JwtUtils jwtUtil) {
-        this.repo = repo;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtUtil = jwtUtil;
-    }
 
     public void signup(SignupRequest req){
         User user = new User();
@@ -35,16 +30,13 @@ public class UserService {
 
     public AuthResponse login(LoginRequest req){
         User user = repo.findByUsername(req.getUsername()).orElseThrow();
-        if(passwordEncoder.matches(req.getUsername(), user.getPassword())){
+        String inputPassword = req.getPassword();
+        String dbPassword = user.getPassword();
+        if(!passwordEncoder.matches(inputPassword, dbPassword)){
             throw new RuntimeException("Invalid password");
         }
-        String access = jwtUtil.generateAccessToken(
-                user.getUsername(),
-                user.getRoles()
-        );
-        String refresh = jwtUtil.generateRefreshToken(
-                user.getUsername()
-        );
+        String access = jwtUtil.generateAccessToken(user.getUsername(),user.getRoles());
+        String refresh = jwtUtil.generateRefreshToken(user.getUsername());
         return new AuthResponse(access, refresh);
     }
 }

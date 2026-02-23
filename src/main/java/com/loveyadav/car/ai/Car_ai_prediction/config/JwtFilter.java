@@ -4,7 +4,9 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -16,46 +18,29 @@ import java.util.List;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
-
     private final JwtUtils jwtUtil;
 
-    public JwtFilter(JwtUtils jwtUtil){
-        this.jwtUtil = jwtUtil;
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest req){
+        return false;
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request,
-                                    HttpServletResponse response,
-                                    FilterChain filterChain)
-            throws ServletException, IOException {
-        String path = request.getRequestURI();
-        String method = request.getMethod();
-        log.debug("Incoming request -> {} {}", method, path);
-        String authHeader = request.getHeader("Authorization");
-        if(authHeader != null && authHeader.startsWith("Bearer ")){
-            String token = authHeader.substring(7);
-            try {
-                if(jwtUtil.validateToken(token)){
-                    String username = jwtUtil.extractUsername(token);
-                    String role = jwtUtil.extractRole(token);
-                    log.info("JWT authenticated user: {} with role: {}", username, role);
-                    var authorities = List.of(
-                            new SimpleGrantedAuthority("ROLE_" + role)
-                    );
-                    UsernamePasswordAuthenticationToken auth =
-                            new UsernamePasswordAuthenticationToken(
-                                    username,null,authorities);
-                    SecurityContextHolder.getContext().setAuthentication(auth);
-                } else {
-                    log.warn("Invalid JWT token received");
-                }
-            } catch (Exception e){
-                log.error("JWT processing failed: {}", e.getMessage());
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain) throws ServletException, IOException {
+        String header = req.getHeader("Authorization");
+        if (header != null && header.startsWith("Bearer ")){
+            String token = header.substring(7).trim();
+            if(jwtUtil.validateToken(token)){
+                String username = jwtUtil.extractUsername(token);
+                String role = jwtUtil.extractRole(token);
+                String authority = role != null && role.startsWith("ROLE_") ? role : "ROLE_" + role;
+                var auth = new UsernamePasswordAuthenticationToken(username,null, List.of(new SimpleGrantedAuthority(authority)));
+                SecurityContextHolder.getContext().setAuthentication(auth);
+                System.out.println("AUTHORITY SET = " + authority); // DEBUG
             }
-        } else {
-            log.debug("No JWT token found for request {}", path);
         }
-        filterChain.doFilter(request,response);
+        chain.doFilter(req,res);
     }
 }

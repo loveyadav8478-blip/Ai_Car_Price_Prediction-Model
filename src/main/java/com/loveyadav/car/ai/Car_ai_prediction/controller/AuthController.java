@@ -41,10 +41,7 @@ public class AuthController {
     public AuthResponse refresh(@RequestBody String refreshToken){
         String username = jwtUtil.extractUsername(refreshToken);
         User user = repo.findByUsername(username).orElseThrow();
-        String newAccess = jwtUtil.generateAccessToken(
-                username,
-                user.getRoles()
-        );
+        String newAccess = jwtUtil.generateAccessToken(username,user.getRoles());
         return new AuthResponse(newAccess, refreshToken);
     }
 

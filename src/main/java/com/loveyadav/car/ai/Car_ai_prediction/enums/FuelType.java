@@ -1,4 +1,4 @@
-package com.loveyadav.car.ai.Car_ai_prediction.dto;
+package com.loveyadav.car.ai.Car_ai_prediction.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 

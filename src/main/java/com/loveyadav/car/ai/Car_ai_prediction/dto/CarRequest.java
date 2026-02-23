@@ -1,5 +1,8 @@
 package com.loveyadav.car.ai.Car_ai_prediction.dto;
 
+import com.loveyadav.car.ai.Car_ai_prediction.enums.CarCategory;
+import com.loveyadav.car.ai.Car_ai_prediction.enums.FuelType;
+import com.loveyadav.car.ai.Car_ai_prediction.enums.TransmissionType;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

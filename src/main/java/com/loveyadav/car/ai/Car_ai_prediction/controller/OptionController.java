@@ -1,6 +1,6 @@
 package com.loveyadav.car.ai.Car_ai_prediction.controller;
 
-import com.loveyadav.car.ai.Car_ai_prediction.dto.*;
+import com.loveyadav.car.ai.Car_ai_prediction.enums.*;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

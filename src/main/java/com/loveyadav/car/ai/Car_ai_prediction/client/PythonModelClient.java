@@ -8,13 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @Service
-@RestController
 public class PythonModelClient {
-
-    @GetMapping("/health")
-    public String health(){
-        return "AI Backend Running";
-    }
 
     public double predict(@Valid CarRequest request) {
         return 350000 + (request.getYear() * 10)

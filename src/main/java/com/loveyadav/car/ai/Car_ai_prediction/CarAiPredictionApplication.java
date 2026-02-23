@@ -1,5 +1,7 @@
 package com.loveyadav.car.ai.Car_ai_prediction;
 
+import com.loveyadav.car.ai.Car_ai_prediction.config.JwtFilter;
+import com.loveyadav.car.ai.Car_ai_prediction.config.JwtUtils;
 import com.loveyadav.car.ai.Car_ai_prediction.entity.User;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
